@@ -1,18 +1,15 @@
-import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const distServer = path.join(__dirname, 'dist', 'server.cjs');
+const projectDir = path.dirname(fileURLToPath(import.meta.url));
+const production = process.env.NODE_ENV === 'production' || process.env.npm_lifecycle_event === 'start';
 
 async function main() {
-  // In production or when the bundle exists, run the compiled bundle.
-  // This prevents ESM/TypeScript extension resolution issues and enum runtime problems.
-  if (fs.existsSync(distServer)) {
-    await import(distServer);
+  if (production) {
+    process.env.NODE_ENV = 'production';
+    const bundle = path.join(projectDir, 'dist', 'server.cjs');
+    await import(pathToFileURL(bundle).href);
   } else {
-    // In development environments running with tsx:
     await import('./server/server');
   }
 }
