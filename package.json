@@ -1,6 +1,6 @@
 {
-  "name": "ai-studio-applet",
-  "version": "0.1.0",
+  "name": "rift-tactics-3v3",
+  "version": "0.1.1",
   "private": true,
   "scripts": {
     "dev": "tsx server.ts",
