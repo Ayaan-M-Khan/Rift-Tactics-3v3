@@ -1,8 +1,8 @@
 # Rift Tactics 3v3
 
-The project version is in [package.json](package.json).
-
 A browser-based turn-based tactics prototype for two teams of three. Players draft champions and take turns on a grid. Next.js renders the client, and Socket.IO connects the players through a shared server.
+
+[Source release v0.1.1](https://github.com/Ayaan-M-Khan/Rift-Tactics-3v3/releases/tag/v0.1.1) · [Package metadata](package.json)
 
 ## Run locally
 
