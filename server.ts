@@ -6,7 +6,7 @@ const production = process.env.NODE_ENV === 'production' || process.env.npm_life
 
 async function main() {
   if (production) {
-    process.env.NODE_ENV = 'production';
+    Object.assign(process.env, { NODE_ENV: 'production' });
     const bundle = path.join(projectDir, 'dist', 'server.cjs');
     await import(pathToFileURL(bundle).href);
   } else {
